@@ -50,22 +50,22 @@ button:hover { background: var(--darker); }
 </head>
 <body>
 <h1>Options Probability Calculator</h1>
-<p class="page-sub">Friday Nov 27 close · Dec 18 expiration · 21 days ahead</p>
+<p class="page-sub">Friday Dec 4 close · Dec 18 expiration · 14 days ahead</p>
 
 <div class="container card-f">
   <div class="card-header">
     <div class="ticker">F</div>
     <div class="card-title"><p class="subtitle">Open Dec 18 $11.67 put</p><p class="hlc" id="F_hlc"></p></div>
   </div>
-  <div class="row"><label>Current Price</label><input type="number" id="F_currentPrice" value="12.33" step="0.01"></div>
+  <div class="row"><label>Current Price</label><input type="number" id="F_currentPrice" value="11.98" step="0.01"></div>
   <div class="row"><label>Future Date</label><input type="date" id="F_futureDate"></div>
-  <div class="row"><label>Days Ahead</label><input type="number" id="F_daysAhead" value="21" min="1"></div>
-  <div class="row"><label>Future Volatility</label><input type="number" id="F_volatility" value="35.84" step="0.1" min="0.1"></div>
+  <div class="row"><label>Days Ahead</label><input type="number" id="F_daysAhead" value="14" min="1"></div>
+  <div class="row"><label>Future Volatility</label><input type="number" id="F_volatility" value="39.13" step="0.1" min="0.1"></div>
   <div class="row"><label>Break Even</label><input type="number" id="F_target1" value="11.44" step="0.01"></div>
   <div class="row"><label>Strike Price</label><input type="number" id="F_target2" value="11.67" step="0.01"></div>
-  <input type="hidden" id="F_pivHigh" value="12.38">
-  <input type="hidden" id="F_pivLow" value="11.38">
-  <input type="hidden" id="F_pivClose" value="12.33">
+  <input type="hidden" id="F_pivHigh" value="12.36">
+  <input type="hidden" id="F_pivLow" value="11.10">
+  <input type="hidden" id="F_pivClose" value="11.98">
   <button type="button" onclick="calculate('F_')">GO!</button>
   <div class="results" id="F_results" style="display:none;">
     <h3>Weekly Pivot Points (Support & Resistance)</h3>
@@ -82,17 +82,17 @@ button:hover { background: var(--darker); }
 <div class="container card-pfe">
   <div class="card-header">
     <div class="ticker">PFE</div>
-    <div class="card-title"><p class="subtitle">Example: Dec 18 $26 put, mid $0.085</p><p class="hlc" id="PFE_hlc"></p></div>
+    <div class="card-title"><p class="subtitle">Example: Dec 18 $26 put, mid $0.04</p><p class="hlc" id="PFE_hlc"></p></div>
   </div>
-  <div class="row"><label>Current Price</label><input type="number" id="PFE_currentPrice" value="28.52" step="0.01"></div>
+  <div class="row"><label>Current Price</label><input type="number" id="PFE_currentPrice" value="28.86" step="0.01"></div>
   <div class="row"><label>Future Date</label><input type="date" id="PFE_futureDate"></div>
-  <div class="row"><label>Days Ahead</label><input type="number" id="PFE_daysAhead" value="21" min="1"></div>
-  <div class="row"><label>Future Volatility</label><input type="number" id="PFE_volatility" value="29.97" step="0.01" min="0.1"></div>
-  <div class="row"><label>Break Even</label><input type="number" id="PFE_target1" value="25.915" step="0.001"></div>
+  <div class="row"><label>Days Ahead</label><input type="number" id="PFE_daysAhead" value="14" min="1"></div>
+  <div class="row"><label>Future Volatility</label><input type="number" id="PFE_volatility" value="33.48" step="0.01" min="0.1"></div>
+  <div class="row"><label>Break Even</label><input type="number" id="PFE_target1" value="25.96" step="0.001"></div>
   <div class="row"><label>Strike Price</label><input type="number" id="PFE_target2" value="26.00" step="0.01"></div>
-  <input type="hidden" id="PFE_pivHigh" value="28.67">
-  <input type="hidden" id="PFE_pivLow" value="27.31">
-  <input type="hidden" id="PFE_pivClose" value="28.52">
+  <input type="hidden" id="PFE_pivHigh" value="28.96">
+  <input type="hidden" id="PFE_pivLow" value="28.05">
+  <input type="hidden" id="PFE_pivClose" value="28.86">
   <button type="button" onclick="calculate('PFE_')">GO!</button>
   <div class="results" id="PFE_results" style="display:none;">
     <h3>Weekly Pivot Points (Support & Resistance)</h3>
@@ -109,17 +109,17 @@ button:hover { background: var(--darker); }
 <div class="container card-t">
   <div class="card-header">
     <div class="ticker">T</div>
-    <div class="card-title"><p class="subtitle">Example: Dec 18 $21 put, mid $0.065</p><p class="hlc" id="T_hlc"></p></div>
+    <div class="card-title"><p class="subtitle">Example: Dec 18 $21 put, mid $0.055</p><p class="hlc" id="T_hlc"></p></div>
   </div>
-  <div class="row"><label>Current Price</label><input type="number" id="T_currentPrice" value="23.21" step="0.01"></div>
+  <div class="row"><label>Current Price</label><input type="number" id="T_currentPrice" value="22.90" step="0.01"></div>
   <div class="row"><label>Future Date</label><input type="date" id="T_futureDate"></div>
-  <div class="row"><label>Days Ahead</label><input type="number" id="T_daysAhead" value="21" min="1"></div>
-  <div class="row"><label>Future Volatility</label><input type="number" id="T_volatility" value="31.25" step="0.01" min="0.1"></div>
-  <div class="row"><label>Break Even</label><input type="number" id="T_target1" value="20.935" step="0.01"></div>
+  <div class="row"><label>Days Ahead</label><input type="number" id="T_daysAhead" value="14" min="1"></div>
+  <div class="row"><label>Future Volatility</label><input type="number" id="T_volatility" value="32.87" step="0.01" min="0.1"></div>
+  <div class="row"><label>Break Even</label><input type="number" id="T_target1" value="20.945" step="0.01"></div>
   <div class="row"><label>Strike Price</label><input type="number" id="T_target2" value="21.00" step="0.01"></div>
-  <input type="hidden" id="T_pivHigh" value="23.36">
-  <input type="hidden" id="T_pivLow" value="21.98">
-  <input type="hidden" id="T_pivClose" value="23.21">
+  <input type="hidden" id="T_pivHigh" value="23.47">
+  <input type="hidden" id="T_pivLow" value="22.08">
+  <input type="hidden" id="T_pivClose" value="22.90">
   <button type="button" onclick="calculate('T_')">GO!</button>
   <div class="results" id="T_results" style="display:none;">
     <h3>Weekly Pivot Points (Support & Resistance)</h3>
@@ -161,7 +161,7 @@ function initDate(prefix, days) {
 }
 window.onload = function() {
   const prefixes = ['F_', 'PFE_', 'T_'];
-  const days = 21;
+  const days = 14;
   prefixes.forEach(function(prefix) {
     bindCard(prefix);
     initDate(prefix, days);
