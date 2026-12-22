@@ -179,14 +179,14 @@ function daysUntil(ymd) {
   return Market.calendarDaysBetween(todayLocal(), Market.parseYmd(ymd));
 }
 
-function yearFractionFor(prefix) {
+function mathDaysFor(prefix) {
   const days = parseInt(el(prefix, 'daysAhead').value, 10);
-  if (days > 0) return days / 365.25;
-  const ymd = el(prefix, 'futureDate').value;
-  const close = Market.expirationCloseUtc(ymd);
-  const now = pageNow();
-  if (close && now < close) return Math.max((close - now) / 86400000, 1 / 365.25) / 365.25;
-  return null;
+  if (days > 0) return days;
+  return 1;
+}
+
+function yearFractionFor(prefix) {
+  return mathDaysFor(prefix) / 365.25;
 }
 
 async function fetchLiveChain(symbol, expiration) {
@@ -250,7 +250,7 @@ function fillFromPut(prefix, chain, put, premium) {
 
 function describeContract(chain, put, premium) {
   const label = premium.kind === 'mid' ? 'mid' : 'last trade';
-  return 'Example: ' + Market.formatMonthDay(chain.expiration) + ' $' + money(put.strike) + ' put, ' + label + ' $' + money(premium.price, premium.price < 0.1 ? 3 : 2);
+  return 'Example: ' + Market.formatMonthDay(chain.expiration) + ' $' + money(put.strike) + ' put, ' + label + ' $' + money(premium.price, 3);
 }
 
 function updatePageChrome() {
@@ -264,6 +264,11 @@ function updatePageChrome() {
   const sub = document.getElementById('pageSub');
   if (bits.length) sub.textContent = bits.join(' · ') + (asOf ? ' · prices as of ' + asOf : '');
   else sub.textContent = 'Listed put examples for Ford, Pfizer, and AT&T';
+  const note = document.getElementById('pageNote');
+  const exampleLine = bits.length
+    ? bits.join(' · ') + (asOf ? '. Prices as of ' + asOf + '.' : '.')
+    : 'Ford, Pfizer, and AT&T examples load from listed puts.';
+  note.innerHTML = 'Based on lognormal price distribution. Pivot = (High + Low + Close) / 3 from last week.<br>Volatility entered as whole number (e.g. 53.7 for 53.7%). Year basis: 365.25 days.<br>' + exampleLine + '<br>Ford, Pfizer, and AT&amp;T are example contracts, not open trades.';
 }
 
 function applyChain(prefix, chain, wantedDate, keepStrike) {
@@ -331,9 +336,16 @@ function applyChain(prefix, chain, wantedDate, keepStrike) {
   } else if (asOf) {
     notes.push('Prices as of ' + asOf + ' (delayed quotes).');
   }
-  if (isStaleChain(chain)) notes.push('These quotes are stale.');
-  if (!iv) notes.push('Could not back out volatility from that put price. Type a volatility and press GO.');
-  setStatus(prefix, notes.join(' '), chain.source === 'file' || premium.kind === 'last' || !iv);
+  if (isStaleChain(chain)) notes.push('These quotes are stale as of ' + (asOf || Market.formatCentralDate(new Date(chain.fileAsOf || Date.now()))) + '.');
+  if (days === 0) notes.push('Expiration day: odds use 1 day.');
+  if (!iv) {
+    el(prefix, 'volatility').value = '';
+    notes.push('Could not back out volatility from that put price. Type a volatility and press GO.');
+    setStatus(prefix, notes.join(' '), true);
+    updatePageChrome();
+    return true;
+  }
+  setStatus(prefix, notes.join(' '), chain.source === 'file' || premium.kind === 'last');
   calculate(prefix);
   updatePageChrome();
   return true;
@@ -423,7 +435,7 @@ function calculate(prefix) {
   let t1 = parseFloat(el(prefix, 'target1').value);
   let t2 = parseFloat(el(prefix, 'target2').value);
   if (isNaN(S) || isNaN(days) || isNaN(vol) || isNaN(t1) || isNaN(t2) || days < 0 || vol <= 0) { alert('Please enter valid positive numbers.'); return; }
-  const mathDays = days > 0 ? days : Math.max(((Market.expirationCloseUtc(el(prefix, 'futureDate').value) || pageNow()) - pageNow()) / 86400000, 1 / 365.25);
+  const mathDays = days > 0 ? days : 1;
   const low = Math.min(t1, t2); const high = Math.max(t1, t2);
   const sigma = Market.lognormalSigma(vol, mathDays);
   const H = parseFloat(el(prefix, 'pivHigh').value);

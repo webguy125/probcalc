@@ -39,8 +39,7 @@ export async function onRequestGet(context) {
     return json(
       {
         ok: false,
-        error: 'Could not load listed put quotes.',
-        detail: String(error && error.message ? error.message : error)
+        error: 'Could not load listed put quotes.'
       },
       502,
       { 'cache-control': 'no-store' }
