@@ -1,0 +1,8 @@
+{
+  "name": "probcalc",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/market.test.js",
+    "refresh-chains": "node scripts/refresh-chains.mjs"
+  }
+}
