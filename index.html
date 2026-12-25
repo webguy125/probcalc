@@ -65,9 +65,9 @@ button:hover { background: var(--darker); }
   <div class="row"><label>Future Volatility</label><input type="number" id="F_volatility" value="" step="0.1" min="0.1"></div>
   <div class="row"><label>Break Even</label><input type="number" id="F_target1" value="" step="0.01"></div>
   <div class="row"><label>Strike Price</label><input type="number" id="F_target2" value="" step="0.01"></div>
-  <input type="hidden" id="F_pivHigh" value="11.94">
-  <input type="hidden" id="F_pivLow" value="11.20">
-  <input type="hidden" id="F_pivClose" value="11.86">
+  <input type="hidden" id="F_pivHigh" value="12.83">
+  <input type="hidden" id="F_pivLow" value="11.94">
+  <input type="hidden" id="F_pivClose" value="12.75">
   <p class="status" id="F_status">Loading listed puts…</p>
   <button type="button" onclick="calculate('F_')">GO!</button>
   <div class="results" id="F_results" style="display:none;">
@@ -93,9 +93,9 @@ button:hover { background: var(--darker); }
   <div class="row"><label>Future Volatility</label><input type="number" id="PFE_volatility" value="" step="0.01" min="0.1"></div>
   <div class="row"><label>Break Even</label><input type="number" id="PFE_target1" value="" step="0.001"></div>
   <div class="row"><label>Strike Price</label><input type="number" id="PFE_target2" value="" step="0.01"></div>
-  <input type="hidden" id="PFE_pivHigh" value="28.04">
-  <input type="hidden" id="PFE_pivLow" value="25.42">
-  <input type="hidden" id="PFE_pivClose" value="25.79">
+  <input type="hidden" id="PFE_pivHigh" value="26.75">
+  <input type="hidden" id="PFE_pivLow" value="25.41">
+  <input type="hidden" id="PFE_pivClose" value="26.71">
   <p class="status" id="PFE_status">Loading listed puts…</p>
   <button type="button" onclick="calculate('PFE_')">GO!</button>
   <div class="results" id="PFE_results" style="display:none;">
@@ -121,9 +121,9 @@ button:hover { background: var(--darker); }
   <div class="row"><label>Future Volatility</label><input type="number" id="T_volatility" value="" step="0.01" min="0.1"></div>
   <div class="row"><label>Break Even</label><input type="number" id="T_target1" value="" step="0.01"></div>
   <div class="row"><label>Strike Price</label><input type="number" id="T_target2" value="" step="0.01"></div>
-  <input type="hidden" id="T_pivHigh" value="23.64">
-  <input type="hidden" id="T_pivLow" value="21.99">
-  <input type="hidden" id="T_pivClose" value="23.62">
+  <input type="hidden" id="T_pivHigh" value="24.48">
+  <input type="hidden" id="T_pivLow" value="23.50">
+  <input type="hidden" id="T_pivClose" value="24.44">
   <p class="status" id="T_status">Loading listed puts…</p>
   <button type="button" onclick="calculate('T_')">GO!</button>
   <div class="results" id="T_results" style="display:none;">
@@ -138,7 +138,7 @@ button:hover { background: var(--darker); }
   </div>
 </div>
 
-<div class="note" id="pageNote">Based on lognormal price distribution. Pivot = (High + Low + Close) / 3 from last week.<br>Volatility entered as whole number (e.g. 53.7 for 53.7%). Year basis: 365.25 days.<br>Ford, Pfizer, and AT&amp;T are example contracts, not open trades.</div>
+<div class="note" id="pageNote">Based on lognormal price distribution. Pivot = (High + Low + Close) / 3 from last week.<br>Volatility entered as whole number (e.g. 53.7 for 53.7%). Year basis: 365.25 days.<br>Ford, Pfizer, and AT&T are example contracts, not open trades.</div>
 
 <script src="market.js"></script>
 <script>
@@ -268,7 +268,7 @@ function updatePageChrome() {
   const exampleLine = bits.length
     ? bits.join(' · ') + (asOf ? '. Prices as of ' + asOf + '.' : '.')
     : 'Ford, Pfizer, and AT&T examples load from listed puts.';
-  note.innerHTML = 'Based on lognormal price distribution. Pivot = (High + Low + Close) / 3 from last week.<br>Volatility entered as whole number (e.g. 53.7 for 53.7%). Year basis: 365.25 days.<br>' + exampleLine + '<br>Ford, Pfizer, and AT&amp;T are example contracts, not open trades.';
+  note.innerHTML = 'Based on lognormal price distribution. Pivot = (High + Low + Close) / 3 from last week.<br>Volatility entered as whole number (e.g. 53.7 for 53.7%). Year basis: 365.25 days.<br>' + exampleLine + '<br>Ford, Pfizer, and AT&T are example contracts, not open trades.';
 }
 
 function applyChain(prefix, chain, wantedDate, keepStrike) {
