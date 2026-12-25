@@ -138,7 +138,7 @@ button:hover { background: var(--darker); }
   </div>
 </div>
 
-<div class="note" id="pageNote">Based on lognormal price distribution. Pivot = (High + Low + Close) / 3 from last week.<br>Volatility entered as whole number (e.g. 53.7 for 53.7%). Year basis: 365.25 days.<br>Ford, Pfizer, and AT&T are example contracts, not open trades.</div>
+<div class="note" id="pageNote">Based on lognormal price distribution. Pivot = (High + Low + Close) / 3 from last week.<br>Volatility entered as whole number (e.g. 53.7 for 53.7%). Year basis: 365.25 days.<br>Ford, Pfizer, and AT&amp;T are example contracts, not open trades.</div>
 
 <script src="market.js"></script>
 <script>
@@ -268,7 +268,7 @@ function updatePageChrome() {
   const exampleLine = bits.length
     ? bits.join(' · ') + (asOf ? '. Prices as of ' + asOf + '.' : '.')
     : 'Ford, Pfizer, and AT&T examples load from listed puts.';
-  note.innerHTML = 'Based on lognormal price distribution. Pivot = (High + Low + Close) / 3 from last week.<br>Volatility entered as whole number (e.g. 53.7 for 53.7%). Year basis: 365.25 days.<br>' + exampleLine + '<br>Ford, Pfizer, and AT&T are example contracts, not open trades.';
+  note.innerHTML = 'Based on lognormal price distribution. Pivot = (High + Low + Close) / 3 from last week.<br>Volatility entered as whole number (e.g. 53.7 for 53.7%). Year basis: 365.25 days.<br>' + exampleLine + '<br>Ford, Pfizer, and AT&amp;T are example contracts, not open trades.';
 }
 
 function applyChain(prefix, chain, wantedDate, keepStrike) {
